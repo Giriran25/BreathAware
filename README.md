@@ -86,5 +86,8 @@ It helps users:
 - OpenWeather Air Pollution API  
 
 ---
+## 👨‍💻 Contributors
 
-## 📁 Project Structure
+- **Ranjith Kumar G**  
+- **Yashwanth K**  
+- **Shravan Singh**
