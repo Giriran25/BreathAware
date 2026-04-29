@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BreathAware | Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="dashboard">
+  <header class="site-header">
+    <div class="brand">
+      <a href="index.html">BreathAware</a>
+      <span>Live AQI Dashboard</span>
+    </div>
+    <button id="menuToggle" class="menu-toggle" aria-label="Toggle navigation">☰</button>
+    <nav class="nav-links">
+      <a href="index.html" data-page="home">Home</a>
+      <a href="dashboard.html" data-page="dashboard">Dashboard</a>
+      <a href="advisor.html" data-page="advisor">Advisor</a>
+      <a href="history.html" data-page="history">History</a>
+      <a href="live.html" data-page="live">Live Map</a>
+      <a href="about.html" data-page="about">About</a>
+    </nav>
+  </header>
+
+  <main class="page-main dashboard-page">
+    <section class="page-intro card">
+      <div>
+        <p class="eyebrow">Live air quality with city and coordinate lookup</p>
+        <h1>Dashboard</h1>
+        <p>Fetch AQI from the backend and review pollutant details in a clean card layout.</p>
+      </div>
+    </section>
+
+    <section class="card dashboard-controls">
+      <div class="form-row">
+        <label for="citySelect">Select a city</label>
+        <select id="citySelect">
+          <option value="28.7041,77.1025">Delhi</option>
+          <option value="19.0760,72.8777">Mumbai</option>
+          <option value="12.9716,77.5946">Bengaluru</option>
+          <option value="13.0827,80.2707">Chennai</option>
+          <option value="22.5726,88.3639">Kolkata</option>
+          <option value="26.9124,75.7873">Jaipur</option>
+          <option value="23.2599,77.4126">Bhopal</option>
+          <option value="17.3850,78.4867">Hyderabad</option>
+          <option value="21.1702,72.8311">Surat</option>
+          <option value="18.5204,73.8567">Pune</option>
+        </select>
+      </div>
+
+      <div class="form-row coordinate-row">
+        <div>
+          <label for="latitude">Latitude</label>
+          <input type="number" id="latitude" placeholder="e.g. 28.6139" step="any" />
+        </div>
+        <div>
+          <label for="longitude">Longitude</label>
+          <input type="number" id="longitude" placeholder="e.g. 77.2090" step="any" />
+        </div>
+      </div>
+
+      <div class="form-row actions-row">
+        <button id="fetchAqiButton" type="button" class="button button-primary">Fetch AQI</button>
+        <button id="locationButton" type="button" class="button button-secondary">Use My Location</button>
+        <button id="resetButton" type="button" class="button button-secondary">Reset Coordinates</button>
+      </div>
+
+      <div id="dashboardAlert" class="alert hidden"></div>
+    </section>
+
+    <section id="aqiAlert" class="card alert-card">
+      <div class="alert-content">
+        <span id="alertIcon">⚠️</span>
+        <span id="alertMessage">Air quality is safe</span>
+      </div>
+    </section>
+
+    <section id="aqiResult" class="card aqi-card hidden">
+      <div class="aqi-summary">
+        <div>
+          <span class="detail-label">Location</span>
+          <strong id="resultCity">-</strong>
+        </div>
+        <div>
+          <span class="detail-label">AQI</span>
+          <strong id="resultAqi">-</strong>
+        </div>
+        <div>
+          <span class="detail-label">Category</span>
+          <strong id="resultCategory">-</strong>
+        </div>
+      </div>
+      <div class="prediction-section">
+        <span class="detail-label">Predicted AQI</span>
+        <strong id="predictedAqi">-</strong>
+      </div>
+      <div id="pollutantGrid" class="pollutant-grid"></div>
+      <div id="aqiMessage" class="aqi-message"></div>
+    </section>
+
+    <section class="card chart-card">
+      <div class="section-header">
+        <h2>AQI Trend</h2>
+        <p>Recent AQI readings in this browser session.</p>
+      </div>
+      <canvas id="aqiTrendChart" width="600" height="320"></canvas>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>API source: <code>http://localhost:5000/api/aqi?lat=&lt;lat&gt;&amp;lon=&lt;lon&gt;</code></p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

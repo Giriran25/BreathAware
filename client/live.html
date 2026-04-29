@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BreathAware | Live Map</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <style>
+    #mapContainer {
+      height: 600px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .map-controls {
+      padding: 20px;
+      background: rgba(15, 23, 42, 0.96);
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .control-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .control-group label {
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .control-group select,
+    .control-group input {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+    }
+
+    .control-group button {
+      padding: 8px 16px;
+      background: var(--accent);
+      color: var(--background);
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.2s ease;
+    }
+
+    .control-group button:hover {
+      background: #7dd3fc;
+    }
+
+    .leaflet-popup-content {
+      color: #333;
+      font-size: 14px;
+    }
+
+    .leaflet-popup-content h3 {
+      margin: 0 0 8px 0;
+      font-size: 16px;
+    }
+
+    .leaflet-popup-content p {
+      margin: 4px 0;
+    }
+
+    .aqi-good { color: #22c55e; }
+    .aqi-fair { color: #84cc16; }
+    .aqi-moderate { color: #facc15; }
+    .aqi-poor { color: #f97316; }
+    .aqi-very-poor { color: #ef4444; }
+  </style>
+</head>
+<body data-page="live">
+  <header class="site-header">
+    <div class="brand">
+      <a href="index.html">BreathAware</a>
+      <span>Live AQI Map</span>
+    </div>
+    <button id="menuToggle" class="menu-toggle" aria-label="Toggle navigation">☰</button>
+    <nav class="nav-links">
+      <a href="index.html" data-page="home">Home</a>
+      <a href="dashboard.html" data-page="dashboard">Dashboard</a>
+      <a href="advisor.html" data-page="advisor">Advisor</a>
+      <a href="history.html" data-page="history">History</a>
+      <a href="live.html" data-page="live">Live Map</a>
+      <a href="about.html" data-page="about">About</a>
+    </nav>
+  </header>
+
+  <main class="page-main live-page">
+    <section class="page-intro card">
+      <div>
+        <p class="eyebrow">Real-time air quality across regions</p>
+        <h1>Live AQI Map</h1>
+        <p>View air quality data for multiple cities on an interactive map with color-coded markers.</p>
+      </div>
+    </section>
+
+    <section class="card map-controls">
+      <div class="control-group">
+        <label for="cityMultiSelect">Select Cities:</label>
+        <select id="cityMultiSelect" multiple size="5">
+          <option value="28.7041,77.1025,Delhi" selected>Delhi</option>
+          <option value="19.0760,72.8777,Mumbai" selected>Mumbai</option>
+          <option value="12.9716,77.5946,Bengaluru">Bengaluru</option>
+          <option value="13.0827,80.2707,Chennai">Chennai</option>
+          <option value="22.5726,88.3639,Kolkata">Kolkata</option>
+          <option value="26.9124,75.7873,Jaipur">Jaipur</option>
+          <option value="23.2599,77.4126,Bhopal">Bhopal</option>
+          <option value="17.3850,78.4867,Hyderabad">Hyderabad</option>
+          <option value="21.1702,72.8311,Surat">Surat</option>
+          <option value="18.5204,73.8567,Pune">Pune</option>
+        </select>
+        <button type="button" id="loadMapButton" class="button button-primary">Load Cities</button>
+        <button type="button" id="refreshButton" class="button button-secondary">Refresh Data</button>
+      </div>
+      <div id="mapAlert" class="alert hidden" style="margin-top: 12px;"></div>
+    </section>
+
+    <section class="card">
+      <div id="mapContainer"></div>
+      <div id="mapMessage" style="padding: 20px; text-align: center; color: var(--muted);">
+        Select cities and click "Load Cities" to display them on the map.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Legend</h2>
+      <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+        <div><span style="color: #22c55e; font-weight: bold;">●</span> Good (0-50)</div>
+        <div><span style="color: #84cc16; font-weight: bold;">●</span> Fair (51-100)</div>
+        <div><span style="color: #facc15; font-weight: bold;">●</span> Moderate (101-150)</div>
+        <div><span style="color: #f97316; font-weight: bold;">●</span> Poor (151-200)</div>
+        <div><span style="color: #ef4444; font-weight: bold;">●</span> Very Poor (>200)</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Map data powered by OpenStreetMap and Leaflet.js</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/live.js"></script>
+</body>
+</html>

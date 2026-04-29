@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BreathAware | History</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="history">
+  <header class="site-header">
+    <div class="brand">
+      <a href="index.html">BreathAware</a>
+      <span>AQI Search History</span>
+    </div>
+    <button id="menuToggle" class="menu-toggle" aria-label="Toggle navigation">☰</button>
+    <nav class="nav-links">
+      <a href="index.html" data-page="home">Home</a>
+      <a href="dashboard.html" data-page="dashboard">Dashboard</a>
+      <a href="advisor.html" data-page="advisor">Advisor</a>
+      <a href="history.html" data-page="history">History</a>
+      <a href="live.html" data-page="live">Live Map</a>
+      <a href="about.html" data-page="about">About</a>
+    </nav>
+  </header>
+
+  <main class="page-main history-page">
+    <section class="page-intro card">
+      <div>
+        <p class="eyebrow">Review your previous searches</p>
+        <h1>History</h1>
+        <p>See all AQI requests retrieved from the backend API in a clean table format.</p>
+      </div>
+    </section>
+
+    <section class="card history-card">
+      <div id="historyAlert" class="alert hidden"></div>
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Location</th>
+              <th>Latitude</th>
+              <th>Longitude</th>
+              <th>AQI</th>
+              <th>Category</th>
+              <th>Checked At</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody"></tbody>
+        </table>
+      </div>
+      <div id="historyMessage" class="empty-state">Loading history...</div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Backend endpoint: <code>http://localhost:5000/api/history</code></p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/history.js"></script>
+</body>
+</html>
